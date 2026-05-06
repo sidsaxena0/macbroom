@@ -1,0 +1,22 @@
+# build artifacts
+/macbroom
+/dist/
+/web/dist/
+/web/node_modules/
+
+# go
+*.test
+*.prof
+*.out
+
+# OS
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+*.swp
+
+# history file (created at runtime)
+.macbroom/
+web/tsconfig.tsbuildinfo
