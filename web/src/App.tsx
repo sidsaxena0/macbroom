@@ -268,14 +268,18 @@ function Legend({ dot, label }: { dot: string; label: string }) {
 }
 
 function TreemapCard({ categories }: { categories: Category[] }) {
-  const data = categories
-    .filter((c) => c.bytes > 0)
-    .map((c) => ({
-      name: c.name,
-      group: c.group,
-      size: c.bytes,
-      safety: c.safety,
-    }));
+  const data = useMemo(
+    () =>
+      categories
+        .filter((c) => c.bytes > 0)
+        .map((c) => ({
+          name: c.name,
+          group: c.group,
+          size: c.bytes,
+          safety: c.safety,
+        })),
+    [categories],
+  );
   if (data.length === 0) {
     return (
       <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
@@ -288,7 +292,7 @@ function TreemapCard({ categories }: { categories: Category[] }) {
     <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
       <div className="flex items-center justify-between mb-3">
         <h3 className="font-semibold">Where the reclaimable space is</h3>
-        <span className="text-xs text-stone-500">click a tile to see details below</span>
+        <span className="text-xs text-stone-500">hover for details</span>
       </div>
       <Treemap data={data} />
     </section>
